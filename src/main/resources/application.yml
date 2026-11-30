@@ -23,7 +23,9 @@ spring:
 mybatis:
   mapper-locations: classpath:mapper/*.xml
   #클래스패스는 리소스시스 안을 얘기함. 매퍼라는 디렉토리 안에 xml이라는 파일을 가진 모든것
-  type-aliases-package: org.msa.msa5spring
+#  type-aliases-package: org.msa.msa5spring
+  configuration:
+    map-underscore-to-camel-case: true
 logging:
   file:
     name: logs/error.log

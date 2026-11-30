@@ -1,21 +1,63 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
 <mapper namespace="org.msa.msa5spring.mapper.EmployeeMapper">
-<!--    매퍼 인터페이스-->
-    <resultMap id = "employeeResultMap" type="org.msa.msa5spring.entity.employee">
-<!--    타입은 엔티티와 DB를 매핑 시켜주는것임    -->
-        <id column = "emp_id" property="empId"/>
-<!--        pk를 아이디 태그로 만든다/pk컬럼을 매핑할때 리절트맵>아이디 라는 컬럼 이용-->
-        <result column = "name" property="name"/>
-<!--        일반 컬럼을 매핑 설정할때 쓰는 태그다/ 리절트 태그-->
-        <result column = "birth" property="birth"/>
-        <result column = "gender" property="gender"/>
-        <result column = "hire_at" property="hire_at"/>
-        <result column = "fire_at" property="fire_at"/>
-        <result column = "sup_id" property="sup_id"/>
-        <result column = "created_at" property="created_at"/>
-        <result column = "updated_at" property="updated_at"/>
-        <result column = "deleted_at" property="deleted_at"/>
-<!--        DB와 대응하여 만듦-->
+    <resultMap id="EmployeeResultMap" type="org.msa.msa5spring.entity.Employee">
+        <id column="emp_id" property="empId" />
+        <result column="name" property="name" />
+        <result column="birth" property="birth" />
+        <result column="gender" property="gender" />
+        <result column="hire_at" property="hireAt" />
+        <result column="fire_at" property="fireAt" />
+        <result column="sup_id" property="supId" />
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+        <result column="deleted_at" property="deletedAt" />
     </resultMap>
+        <select id="pagination" resultMap="EmployeeResultMap">
+    <!--&lt;!&ndash;     셀렉트 아이디 명과 연결되어잇는 추상 메서드와 연결, 리절트맵은 위에것.  마이바티스가 알아서 매핑함, 리절트맵을 호출하면 페이지내이션을 실행 하겠다임&ndash;&gt;-->
+            SELECT
+                emp_id e
+            FROM employees
+            ORDER BY emp_id
+            LIMIT 0, 10;
+        </select>
+        <select id="findByPk" resultMap="EmployeesResultMap">
+            SELECT
+                *
+            FROM employees
+            where emp_id = #{empId}
+#프리패어드 어쩌고 생성 인터페이스에서 받은 id가 위 변수안에 들어가게 된다.
+        </select>
 </mapper>
+
+
+<!--<?xml version="1.0" encoding="UTF-8" ?>-->
+<!--<!DOCTYPE mapper>-->
+<!--    -->
+<!--<mapper namespace="org.msa.msa5spring.mapper.EmployeeMapper">-->
+<!--&lt;!&ndash;    매퍼 인터페이스&ndash;&gt;-->
+<!--    <resultMap id = "employeeResultMap" type="org.msa.msa5spring.entity.employee">-->
+<!--&lt;!&ndash;    타입은 엔티티와 DB를 매핑 시켜주는것임    &ndash;&gt;-->
+<!--        <id column = "emp_id" property="empId"/>-->
+<!--&lt;!&ndash;        pk를 아이디 태그로 만든다/pk컬럼을 매핑할때 리절트맵>아이디 라는 컬럼 이용&ndash;&gt;-->
+<!--&lt;!&ndash;        <result column = "name" property="name"/>&ndash;&gt;-->
+<!--&lt;!&ndash;&lt;!&ndash;        일반 컬럼을 매핑 설정할때 쓰는 태그다/ 리절트 태그&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        <result column = "birth" property="birth"/>&ndash;&gt;-->
+<!--&lt;!&ndash;        <result column = "gender" property="gender"/>&ndash;&gt;-->
+<!--&lt;!&ndash;        <result column = "hire_at" property="hire_at"/>&ndash;&gt;-->
+<!--&lt;!&ndash;        <result column = "fire_at" property="fire_at"/>&ndash;&gt;-->
+<!--&lt;!&ndash;        <result column = "sup_id" property="sup_id"/>&ndash;&gt;-->
+<!--&lt;!&ndash;        <result column = "created_at" property="created_at"/>&ndash;&gt;-->
+<!--&lt;!&ndash;        <result column = "updated_at" property="updated_at"/>&ndash;&gt;-->
+<!--&lt;!&ndash;        <result column = "deleted_at" property="deleted_at"/>&ndash;&gt;-->
+<!--&lt;!&ndash;        DB와 대응하여 만듦&ndash;&gt;-->
+<!--&lt;!&ndash;            q기본으로 펄스가 되어있음 어떤 마이바티스를 쓰더라도 대응이 되어야함.&ndash;&gt;-->
+<!--&lt;!&ndash;            PK무조건 지정해줘야함 일반컬럼은 생략이 가능 &ndash;&gt;-->
+<!--&lt;!&ndash;            어플리케이션 야믈에 또 설정해줘야됨&ndash;&gt;-->
+<!--    </resultMap>-->
+
+<!--</mapper>-->

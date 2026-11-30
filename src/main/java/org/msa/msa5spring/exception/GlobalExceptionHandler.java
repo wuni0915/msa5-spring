@@ -96,6 +96,7 @@ public class GlobalExceptionHandler {
         log.info("인포 로깅");
         log.warn("워닝 로깅");
         log.error("에러 로깅", e);
+        //e를 하지 않으면 트레이스가 안뜸
         //log = 롬복을 받아서 사용 가능한 변수
         //로깅 레벨 설정에 따라 출력값이 다름
         //이 코드가 있는 메서드를 반드시 실행을 시켜야 에러 결과가 나온다
